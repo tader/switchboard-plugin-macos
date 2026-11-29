@@ -2,5 +2,6 @@
   "name": "switchboard-plugin-apple-mail",
   "version": "1.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module"
 }
