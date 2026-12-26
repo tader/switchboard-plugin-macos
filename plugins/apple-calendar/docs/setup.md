@@ -5,7 +5,13 @@ services: [apple-calendar]
 
 # Apple Calendar
 
-Connect with **This Mac** to use calendars belonging to the logged-in macOS user running Switchboard. Install on a Mac peer when the main server runs elsewhere. Requirements: macOS 14+, Node 24+ and Xcode Command Line Tools. The first connection requests **full** calendar access; write-only access cannot support event reads or deletion. If denied, grant full access to **Switchboard Apple Calendar** in **System Settings → Privacy & Security → Calendars**. Use a per-user session, not a system daemon.
+## Approve local access
+
+Ask the Mac administrator to install and approve the external program for this plugin and your Switchboard user ID. The program runs with the server account’s full permissions, including access to files and networks. Both the local policy and the plugin permissions must allow the actions you choose.
+
+Connect with **Local program**. Leave optional actions off for read access. Enable **write** to make changes. If the local program changes, have the administrator verify its files and update approval before reconnecting. Check the app before retrying an interrupted operation.
+
+Use calendars belonging to the logged-in macOS user running Switchboard. Install on a Mac peer when the main server runs elsewhere. Requirements: macOS 14+, Node 24+ and Xcode Command Line Tools. The first connection requests **full** calendar access; write-only access cannot support event reads or deletion. If denied, grant full access to **Switchboard Apple Calendar** in **System Settings → Privacy & Security → Calendars**. Use a per-user session, not a system daemon.
 
 ## Read
 

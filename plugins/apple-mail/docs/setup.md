@@ -5,6 +5,12 @@ services: [apple-mail]
 
 # Apple Mail
 
+## Approve local access
+
+Ask the Mac administrator to install and approve the external program for this plugin and your Switchboard user ID. The program runs with the server account’s full permissions, including access to files and networks. Both the local policy and the plugin permissions must allow the actions you choose.
+
+Connect with **Local program**. Leave optional actions off for read access. Enable **write** to make changes. Mail also requires **send** for new messages and replies. If the local program changes, have the administrator verify its files and update approval before reconnecting. Check the app before retrying an interrupted operation.
+
 Connect using one email address already configured in Apple Mail. The plugin resolves that address to exactly one native account; ambiguous or missing addresses fail. Create separate connections for other accounts. Account ID and selected sender are checked on every native call. Unified mailboxes and “On My Mac” mailboxes are outside this account-scoped version.
 
 Run Switchboard in your logged-in macOS session with Node 24+ and Xcode Command Line Tools. On first connection, macOS requests permission to control Mail. If denied, enable **Switchboard Apple Mail** under **System Settings → Privacy & Security → Automation → Mail**. The responsible application can instead appear as Terminal or your host app depending on how macOS attributes the process. Mail may launch when called. Sandboxed development environments can prevent application discovery or Apple events; use a normal Terminal for live checks.
@@ -57,4 +63,4 @@ Attachments, HTML composition, deleting messages, full-body search and backgroun
 
 ## Storage and backups
 
-Helpers and durable ledgers live in `<Switchboard data>/plugin-data/apple-mail/`; ledgers use mode 0600 and contain operation receipts. Back them up with Switchboard's data. Connection deletion revokes outstanding request capabilities but retains the ledger so reconnecting cannot silently discard retry protection. Switchboard's normal audit trail may contain requests and responses, including mail content.
+Durable ledgers live in `<Switchboard data>/plugin-data/apple-mail/`; ledgers use mode 0600 and contain operation receipts. Back them up with Switchboard's data. Connection deletion revokes outstanding request capabilities but retains the ledger so reconnecting cannot silently discard retry protection. Switchboard's normal audit trail may contain requests and responses, including mail content.
