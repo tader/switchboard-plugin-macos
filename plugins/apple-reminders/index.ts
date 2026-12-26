@@ -59,7 +59,7 @@ export function reminderFilters(url: URL) {
   return input;
 }
 
-const openapi = {
+export const openapi = {
   openapi: '3.0.3',
   info: { title: 'Apple Reminders', version: '1.0.0', description: 'The reminders and lists belonging to the macOS user running Switchboard.' },
   paths: {

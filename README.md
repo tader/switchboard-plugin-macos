@@ -26,26 +26,31 @@ All plugins need macOS, Node 24+, the logged-in user's graphical session and Xco
 | [Apple Mail](plugins/apple-mail/docs/setup.md) | One email address configured in Mail; Automation permission | Nested mailboxes, filtered/paginated message reads, drafts, sends/replies, read/flag state and same-account moves |
 | [Apple Calendar](plugins/apple-calendar/docs/setup.md) | This Mac; full Calendar access | Calendars and bounded occurrence reads; create recurring series, update/delete one occurrence or future occurrences; read invitation status |
 
-Mail and Calendar compile their Swift helpers on the first connection, then cache them in Switchboard's persistent plugin-data directory. Setup does not request their privacy permissions. Reminders retains its existing setup-time helper build and permission behavior.
+## Provision a local program
 
-## Move an existing Reminders connection
+Switchboard runs the plugin description in isolation. A separate local program performs approved operations. **The program runs with the server account’s full permissions.** Review the source, native helpers, scripts and every imported module before installation. Only use a trusted checkout of the matching release and a protected destination outside the installed plugin folder.
 
-**Install this repository on every Mac providing Apple Reminders before upgrading Switchboard to a version that removes the built-in plugin.** Installed plugins take precedence over built-ins with the same ID.
+1. Run `npm run build:helpers` on the Mac using a clean checkout with no prior build cache. This compiles the three Swift helpers without contacting the apps.
+2. Run `node scripts/bridge.js apple-calendar /absolute/new-directory LOCAL_USER_ID read`. Use a new directory for each plugin. Substitute `apple-mail` or `apple-reminders` as appropriate. Add `write` to allow changes, and `send` only for messages and replies. The script creates the directory and prints a policy entry. Verify the generated files and digest independently.
+3. Put that entry in the `bridges` array of `isolated-private/plugin-resources.json` inside the data directory. Keep other resource entries. Only administrators should be able to change the program directory, parent directories or policy. For another trusted owner add a separate decision for that owner with the same verified directory and digest.
+4. Approve the matching plugin actions in Switchboard. Connect with **Local program**. Begin with read access and check the selected local account. Choose optional actions only when needed. macOS can request full app access even for a read-only connection.
+5. For a program update, prepare a new directory and review its digest, update the local policy and reconnect. Removing approval stops new calls and interrupts active work. Independent processes can survive and previously submitted changes may still complete. Check the app before retrying.
 
-The moved plugin keeps `apple-reminders`, its `eventkit` authentication method, account ID, saved credentials, API operations, helper bundle ID and persistent data directory. Installing it does not require deleting or reconnecting existing connections. Do not uninstall the built-in connection or remove its plugin-data directory. The Swift source and Info.plist are unchanged by the move.
+## Existing connections
 
-For local development, copy each complete plugin directory into `<Switchboard data>/plugins/`; use real directories because Switchboard copies plugins when loading them. Changes outside an installed plugin directory are not available at runtime.
+Back up the data directory, secret key and operation ledgers. Keep old connections. Follow Switchboard’s offline migration procedure for each eligible local connection after approving the bridge. Use the `bridge` transition with the new package `digest` and approved directory `sha256`. For Calendar and Reminders set `method` to `eventkit` and `localId` to `local`. For Mail set `method` to `automation` and omit `localId`. Verify the original account with a read before reconnecting to enable changes. The host can preserve the original connection ID and account. macOS may still ask for permission again.
 
 ## Development and validation
 
 ```sh
+node scripts/bridge.js --sync
 npm run check
 npm test
 npm run smoke
 npm run build:helpers
 ```
 
-`npm test` uses isolated Mail fixtures and injected native/HTTP transports. On macOS it also exercises native EventKit date behavior without requesting access or saving data. `npm run smoke` imports separately copied plugins and checks a real loopback adapter using fake calendar data; it never contacts Mail or creates events. `npm run build:helpers` compiles all three native helpers on macOS. The prepared CI workflow targets Linux and macOS and compiles helpers on macOS; publishing it remains pending (see the validation record).
+Set `SWITCHBOARD_CORE` to a matching checkout with its runtime installed to include the Deno and program integrity tests. `npm test` uses isolated Mail fixtures and injected native/HTTP transports. On macOS it also exercises native EventKit date behavior without requesting access or saving data. `npm run smoke` imports separately copied plugins and checks a real loopback adapter using fake calendar data; it never contacts Mail or creates events. `npm run build:helpers` compiles all three native helpers on macOS. The prepared CI workflow targets Linux and macOS and compiles helpers on macOS; publishing it remains pending (see the validation record).
 
 Optional live validation, from a normal Terminal:
 

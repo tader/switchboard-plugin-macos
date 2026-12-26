@@ -2,7 +2,39 @@
   "id": "apple-calendar",
   "name": "Apple Calendar",
   "version": "1.2.0",
-  "main": "index.js",
+  "main": "isolated.js",
   "description": "Read and manage this Mac's calendar events through EventKit.",
-  "icon": "icon.svg"
+  "icon": "icon.svg",
+  "apiReference": "openapi.json",
+  "permissions": {
+    "version": 1,
+    "required": [
+      {
+        "type": "program",
+        "name": "apple-calendar",
+        "repository": "tader/switchboard-plugin-macos",
+        "actions": [
+          "read"
+        ],
+        "bridge": {}
+      }
+    ],
+    "optional": [
+      {
+        "feature": "write",
+        "reason": "Create, edit and delete items.",
+        "grants": [
+          {
+            "type": "program",
+            "name": "apple-calendar",
+            "repository": "tader/switchboard-plugin-macos",
+            "actions": [
+              "write"
+            ],
+            "bridge": {}
+          }
+        ]
+      }
+    ]
+  }
 }
