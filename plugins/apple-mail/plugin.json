@@ -2,60 +2,7 @@
   "id": "apple-mail",
   "name": "Apple Mail",
   "version": "1.2.0",
-  "main": "isolated.js",
+  "main": "index.js",
   "description": "Read, draft, send and organize messages in a selected local Apple Mail account.",
-  "icon": "icon.svg",
-  "apiReference": "openapi.json",
-  "permissions": {
-    "version": 1,
-    "required": [
-      {
-        "type": "program",
-        "name": "apple-mail",
-        "repository": "tader/switchboard-plugin-macos",
-        "actions": [
-          "read"
-        ],
-        "bridge": {
-          "account": true
-        }
-      }
-    ],
-    "optional": [
-      {
-        "feature": "write",
-        "reason": "Save drafts, update flags and move messages.",
-        "grants": [
-          {
-            "type": "program",
-            "name": "apple-mail",
-            "repository": "tader/switchboard-plugin-macos",
-            "actions": [
-              "write"
-            ],
-            "bridge": {
-              "account": true
-            }
-          }
-        ]
-      },
-      {
-        "feature": "send",
-        "reason": "Send new messages and replies from the selected account.",
-        "grants": [
-          {
-            "type": "program",
-            "name": "apple-mail",
-            "repository": "tader/switchboard-plugin-macos",
-            "actions": [
-              "send"
-            ],
-            "bridge": {
-              "account": true
-            }
-          }
-        ]
-      }
-    ]
-  }
+  "icon": "icon.svg"
 }
