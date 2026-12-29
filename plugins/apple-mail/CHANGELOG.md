@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/tader/switchboard-plugin-macos/compare/apple-mail-v1.2.0...apple-mail-v2.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#7](https://github.com/tader/switchboard-plugin-macos/issues/7))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#7](https://github.com/tader/switchboard-plugin-macos/issues/7)) ([765456d](https://github.com/tader/switchboard-plugin-macos/commit/765456d5e5dfa634e6c4d65df276cf738a6c618a))
+
 ## [1.2.0](https://github.com/tader/switchboard-plugin-macos/compare/apple-mail-v1.1.0...apple-mail-v1.2.0) (2026-12-26)
 
 

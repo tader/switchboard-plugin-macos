@@ -1,7 +1,7 @@
 {
   "id": "apple-mail",
   "name": "Apple Mail",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "main": "index.js",
   "description": "Read, draft, send and organize messages in a selected local Apple Mail account.",
   "icon": "icon.svg"
